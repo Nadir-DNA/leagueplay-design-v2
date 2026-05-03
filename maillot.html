@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LeaguePlay — Maillot</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.jersey-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+}
+.jersey-card::before {
+  content:''; position:absolute; top:-60%; left:-30%; width:160%; height:160%;
+  background: radial-gradient(circle, rgba(255,45,85,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.jersey-svg { position: relative; z-index: 1; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.4)); }
+
+.color-row { display:flex; align-items:center; justify-content:space-between; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.color-label { font-size: 14px; font-weight: 600; letter-spacing: -0.1px; }
+.color-circles { display:flex; gap:10px; }
+.color-circle { width:28px; height:28px; border-radius:999px; cursor:pointer; border: 2px solid transparent; transition:0.15s; position: relative; }
+.color-circle::after { content:''; position:absolute; inset:-3px; border-radius:999px; border:1.5px solid transparent; transition:0.15s; }
+.color-circle.active::after { border-color: var(--text-primary); }
+
+.price-tag { text-align:center; margin: 20px 0; }
+.price-big { font-size: 44px; font-weight: 900; letter-spacing: -2px; }
+.gallery-row { display:flex; gap:12px; overflow-x:auto; padding: 4px 0; }
+.gallery-card {
+  min-width: 100px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 10px; text-align: center;
+  transition: all 0.15s;
+}
+.gallery-card:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+.gallery-jersey { width: 56px; height: 66px; margin: 0 auto 8px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="aurora"></div>
+  <div class="p-4 z-10">
+    <div class="text-h1" style="margin-bottom:2px;">Maillot perso</div>
+    <div class="text-body-sm text-secondary">Crée l'identité de ton équipe</div>
+
+    <div class="jersey-card mt-4">
+      <svg class="jersey-svg" width="150" height="170" viewBox="0 0 150 170">
+        <defs>
+          <linearGradient id="jerseyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#fafafa"/>
+            <stop offset="100%" style="stop-color:#e8e8e8"/>
+          </linearGradient>
+        </defs>
+        <path d="M45 18 L18 42 L28 56 L46 42 L46 150 L104 150 L104 42 L122 56 L132 42 L105 18 Q75 32 45 18Z" fill="url(#jerseyGrad)" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+        <text x="75" y="78" text-anchor="middle" fill="#0a0a0a" font-size="14" font-weight="800" font-family="Inter,sans-serif" letter-spacing="-0.5">FC ROCKET</text>
+        <text x="75" y="118" text-anchor="middle" fill="#0a0a0a" font-size="32" font-weight="900" font-family="Inter,sans-serif">10</text>
+        <text x="75" y="136" text-anchor="middle" fill="#0a0a0a" font-size="9" font-weight="700" font-family="Inter,sans-serif" letter-spacing="1">KARIM</text>
+        <rect x="67" y="142" width="16" height="3" rx="1.5" fill="#FF2D55"/>
+      </svg>
+    </div>
+
+    <div class="color-row mt-2">
+      <div class="color-label">Maillot</div>
+      <div class="color-circles">
+        <div class="color-circle active" style="background:#fafafa;"></div>
+        <div class="color-circle" style="background:#0a0a0a;"></div>
+        <div class="color-circle" style="background:#FF2D55;"></div>
+        <div class="color-circle" style="background:#1e3a8a;"></div>
+        <div class="color-circle" style="background:#f59e0b;"></div>
+      </div>
+    </div>
+    <div class="color-row">
+      <div class="color-label">Manches</div>
+      <div class="color-circles">
+        <div class="color-circle active" style="background:#fafafa;"></div>
+        <div class="color-circle" style="background:#111;"></div>
+        <div class="color-circle" style="background:#FF2D55;"></div>
+      </div>
+    </div>
+    <div class="color-row">
+      <div class="color-label">Col</div>
+      <div class="color-circles">
+        <div class="color-circle" style="background:#fafafa;"></div>
+        <div class="color-circle active" style="background:#FF2D55;"></div>
+        <div class="color-circle" style="background:#111;"></div>
+      </div>
+    </div>
+
+    <div class="section-label mt-5">Équipe</div>
+    <input type="text" class="input mt-2" value="FC ROCKET">
+
+    <div class="section-label mt-4">Numéro</div>
+    <input type="number" class="input mt-2" value="10" style="max-width:100px;">
+
+    <div class="price-tag">
+      <div class="price-big gradient-text">49,90€</div>
+      <div class="text-body-sm text-secondary">ou inclus avec Premium</div>
+    </div>
+
+    <button class="btn btn-primary">🚀 Commander</button>
+
+    <div class="section-label mt-6">Communauté</div>
+    <div class="gallery-row mt-2">
+      <div class="gallery-card"><div class="gallery-jersey" style="background:linear-gradient(135deg,#FF2D55,#0a0a0a);"></div><div style="font-size:11px;font-weight:700;letter-spacing:-0.2px;">Red Lions</div></div>
+      <div class="gallery-card"><div class="gallery-jersey" style="background:linear-gradient(135deg,#1e3a8a,#0a0a0a);"></div><div style="font-size:11px;font-weight:700;letter-spacing:-0.2px;">Blue Sharks</div></div>
+      <div class="gallery-card"><div class="gallery-jersey" style="background:linear-gradient(135deg,#f59e0b,#0a0a0a);"></div><div style="font-size:11px;font-weight:700;letter-spacing:-0.2px;">Golden FC</div></div>
+      <div class="gallery-card"><div class="gallery-jersey" style="background:#fafafa;"></div><div style="font-size:11px;font-weight:700;letter-spacing:-0.2px;">Ghost</div></div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <a href="index.html" class="tabbar-item">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Matchs
+    </a>
+    <a href="classements.html" class="tabbar-item">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 010-5H6"/><path d="M18 9h1.5a2.5 2.5 0 000-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0012 0V2z"/></svg>
+      Classements
+    </a>
+    <a href="maillot.html" class="tabbar-item active">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/></svg>
+      Maillots
+    </a>
+    <a href="profil.html" class="tabbar-item">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Profil
+    </a>
+  </div>
+</div>
+</body>
+</html>
